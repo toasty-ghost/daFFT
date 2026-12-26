@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f4f2" />
+    <meta name="description" content="daFFT — dBs' Assisted Frequency Fiddling Tool — is a dual-channel workspace for practising loudspeaker delay, gain, polarity, and coherence alignment." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>daFFT v0.8b — dBs' Assisted Frequency Fiddling Tool</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('dafft-theme')
+        const theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111214' : '#f4f4f2'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
