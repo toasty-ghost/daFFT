@@ -1,3 +1,4 @@
+import { TraceBookLink } from '@/components/TraceBookLink'
 import { useRef, useState, type DragEvent } from 'react'
 import {
   ChevronDown,
@@ -175,7 +176,7 @@ export function MeasurementCard({
       </div>
 
       <div className="measurement-file" title={measurement.fileName}>
-        <span>{measurement.fileName}</span>
+        <span>{measurement.library && <><TraceBookLink /> · </>}{measurement.fileName}</span>
         <small>
           {measurement.sourceKind === 'WAV'
             ? `${measurement.sampleRate?.toLocaleString() ?? '—'} Hz${measurement.resampled ? ` · resampled from ${measurement.originalSampleRate?.toLocaleString()} Hz` : ''}`
@@ -215,7 +216,10 @@ export function MeasurementCard({
                   <p>{measurement.library.comments || measurement.library.measurementComment}</p>
                 </details>
               )}
-              <a href={measurement.library.sourceUrl} target="_blank" rel="noreferrer">View original Trace Book measurement</a>
+              <div className="measurement-links">
+                <a href={measurement.library.sourceUrl} target="_blank" rel="noreferrer">View original measurement</a>
+                {' on '}<TraceBookLink />
+              </div>
             </div>
           )}
         </div>

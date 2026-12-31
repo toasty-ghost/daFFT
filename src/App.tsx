@@ -1,3 +1,4 @@
+import { TraceBookLink } from '@/components/TraceBookLink'
 import { LicenceCredit } from '@/components/LicenceCredit'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp, FolderUp, Gamepad2, Moon, Radio, RotateCcw, RotateCw, Sun, Timer, X } from 'lucide-react'
@@ -150,7 +151,7 @@ function libraryMeasurement(id: ChannelId, entry: LibraryEntry, points: TfPoint[
   return makeMeasurement(
     id,
     `${entry.brand} ${entry.modelName}`,
-    `Trace Book · ${entry.processingPreset || entry.title}`,
+    entry.processingPreset || entry.title,
     points,
     'CSV',
     undefined,
@@ -193,7 +194,7 @@ export default function App() {
   const [cursor, setCursor] = useState<number | null>(100)
   const [guideOpen, setGuideOpen] = useState(false)
   const [calculatorOpen, setCalculatorOpen] = useState(false)
-  const [notice, setNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useState<React.ReactNode>(null)
   const [theme, setTheme] = useState<Theme>(initialTheme)
   const [challengeSettings, setChallengeSettings] = useState<ChallengeSettings>({ difficulty: 'normal', pairCount: 5 })
   const [challengeAttempts, setChallengeAttempts] = useState<ChallengeAttempt[]>([])
@@ -369,7 +370,7 @@ export default function App() {
 
   const loadLibraryMeasurement = async (channel: ChannelId, entry: LibraryEntry, mode: LibraryLoadMode) => {
     if (!entry.csv) {
-      setNotice('This Trace Book entry has no local TF CSV measurement.')
+      setNotice(<>This <TraceBookLink /> entry has no local TF CSV measurement.</>)
       return
     }
     setImporting(channel)
@@ -774,7 +775,7 @@ export default function App() {
       </div>
 
       <footer className="page-credit">
-        <div className="tracebook-credit">Built-in measurements courtesy of <a href="https://trace-book.org/" target="_blank" rel="noreferrer">Trace Book</a> and the engineers who submitted them.
+        <div className="tracebook-credit">Built-in measurements courtesy of <TraceBookLink /> and the engineers who submitted them.
           {library && <details><summary>Credit {library.contributors.length} measurement contributors</summary><p>{library.contributors.join(' · ')}</p></details>}
         </div>
         <span>built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro</span>
@@ -798,7 +799,7 @@ export default function App() {
           <section className="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title">
             <button ref={guideCloseRef} type="button" className="dialog-close" aria-label="Close guide" onClick={() => setGuideOpen(false)}><X size={19} /></button>
             <span className="section-label">Student field guide</span><h2 id="guide-title">Align the arrival, then the level.</h2>
-            <p>Start with the supplied ZLX 12BT full-range loudspeaker and C7-SUB, or search the built-in Trace Book library in either channel. It is common practice to import the main loudspeaker into slot A and the subwoofer into B, but either channel can be used as the alignment reference.</p>
+            <p>Start with the supplied ZLX 12BT full-range loudspeaker and C7-SUB, or search the built-in <TraceBookLink /> library in either channel. It is common practice to import the main loudspeaker into slot A and the subwoofer into B, but either channel can be used as the alignment reference.</p>
             <div className="guide-steps">
               <div><b>01</b><span><strong>Choose the overlap.</strong> Use 60–120 Hz for this main/sub exercise, or enter your own acoustic crossover band. Live Phase Agreement Score updates as you work.</span></div>
               <div><b>02</b><span><strong>Trust good data.</strong> Coherence blanking removes points below the threshold from magnitude and phase, not from the coherence graph.</span></div>
@@ -807,7 +808,7 @@ export default function App() {
               <div><b>05</b><span><strong>Check the complex sum.</strong> The distinct dashed sum trace combines both responses using magnitude and phase, so cancellations remain visible.</span></div>
               <div><b>06</b><span><strong>Defend the signal.</strong> Phase Invaders randomly pairs library measurements and hides one delay offset. Automatic alignment is disabled; submit each attempt and wait for the final debrief to see agreement, speed, and rank.</span></div>
             </div>
-            <div className="guide-imports"><h3>Your own measurements</h3><p><b>CSV:</b> frequency (Hz), magnitude (dB), phase (degrees), coherence. Both supplied Trace Book/Open Sound Meter variants are supported.</p><p><b>WAV:</b> the first channel is decoded and resampled to 48 kHz. Centred analyzer exports are recognized and circularly shifted so their peak is at sample zero; their file midpoint is not acoustic time-of-flight, and MTW is bypassed to avoid windowing them twice. For raw recordings, choose whether to use the first significant peak as a Smaart-style Delay Locator and whether to apply smoothly blended, octave-centred multi-time windows inspired by Smaart and REW. When B follows a WAV in A, you can share A’s locator to preserve relative A → B timing. Low level above 100 Hz triggers a peak-detection warning. Coherence is estimated from spectral stability because a single IR does not contain multi-average reference coherence.</p></div>
+            <div className="guide-imports"><h3>Your own measurements</h3><p><b>CSV:</b> frequency (Hz), magnitude (dB), phase (degrees), coherence. Both supplied <TraceBookLink />/Open Sound Meter variants are supported.</p><p><b>WAV:</b> the first channel is decoded and resampled to 48 kHz. Centred analyzer exports are recognized and circularly shifted so their peak is at sample zero; their file midpoint is not acoustic time-of-flight, and MTW is bypassed to avoid windowing them twice. For raw recordings, choose whether to use the first significant peak as a Smaart-style Delay Locator and whether to apply smoothly blended, octave-centred multi-time windows inspired by Smaart and REW. When B follows a WAV in A, you can share A’s locator to preserve relative A → B timing. Low level above 100 Hz triggers a peak-detection warning. Coherence is estimated from spectral stability because a single IR does not contain multi-average reference coherence.</p></div>
             <button type="button" className="primary-action" onClick={() => setGuideOpen(false)}>Start aligning</button>
           </section>
         </div>

@@ -1,3 +1,4 @@
+import { TraceBookLink } from '@/components/TraceBookLink'
 import { LicenceCredit } from '@/components/LicenceCredit'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, GraduationCap, Play, RotateCcw, Rocket, Timer, Trophy } from 'lucide-react'
@@ -85,7 +86,7 @@ export function ModeSelect({ libraryCount, onPractice, onInvaders }: { libraryCo
           <div className="mode-card-copy">
             <span className="mode-card-label"><GraduationCap size={17} /> Open study</span>
             <h2>Practice Mode</h2>
-            <p>Explore {libraryCount || 'the'} built-in Trace Book measurements or import your own CSV and WAV files. Use live agreement, automatic suggestions, coherence, and the complex sum to understand each decision.</p>
+            <p>Explore {libraryCount || 'the'} built-in <TraceBookLink /> measurements or import your own CSV and WAV files. Use live agreement, automatic suggestions, coherence, and the complex sum to understand each decision.</p>
             <ul><li><Check size={14} />Uncoached, untimed experimentation</li><li><Check size={14} />Full measurement and analysis toolkit</li></ul>
             <button type="button" className="mode-primary" onClick={onPractice}><BookOpen size={17} /> Enter Practice Mode <ArrowRight size={17} /></button>
           </div>
@@ -101,7 +102,7 @@ export function ModeSelect({ libraryCount, onPractice, onInvaders }: { libraryCo
           </div>
         </article>
       </div>
-      <footer className="mode-footer">built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro · Measurement library courtesy of Trace Book and its contributing engineers.
+      <footer className="mode-footer">built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro · Measurement library courtesy of <TraceBookLink /> and its contributing engineers.
         <LicenceCredit />
       </footer>
     </main>

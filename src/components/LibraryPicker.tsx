@@ -1,3 +1,4 @@
+import { TraceBookLink } from '@/components/TraceBookLink'
 import { useId, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import type { ChannelId } from '@/types/measurement'
@@ -47,13 +48,16 @@ export function LibraryPicker({ channel, entries, selectedId, loading, disabled,
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}
     >
-      <label htmlFor={`library-search-${channel}`}>Trace Book library</label>
+      <div className="library-label" id={`library-label-${channel}`}>
+        <TraceBookLink /> <label htmlFor={`library-search-${channel}`}>library</label>
+      </div>
       <div className="library-search-wrap">
         <Search size={15} aria-hidden="true" />
         <input
           ref={inputRef}
           id={`library-search-${channel}`}
           role="combobox"
+          aria-labelledby={`library-label-${channel}`}
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"

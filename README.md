@@ -1,5 +1,9 @@
 # daFFT
 
+**[Launch the interactive version of daFFT](https://toasty-ghost.github.io/daFFT/)**
+
+Try the built-in measurements or load your own CSV and WAV files directly in your browser. No installation required.
+
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Attribution and exceptions](docs/licensing.md)
 
 **dBs' Assisted Frequency Fiddling Tool** (`v0.8b`)
@@ -8,7 +12,7 @@ daFFT is a browser-local workspace for learning and practising dual-channel loud
 
 Built for students and live sound practitioners who want to understand crossover behaviour without needing an analyser rig in the room. daFFT is an educational analysis and practice tool, not a real-time measurement system or a replacement for an acoustic verification measurement.
 
-![daFFT practice workspace](docs/images/practice-mode.png)
+[![daFFT practice workspace](docs/images/practice-mode.png)](https://toasty-ghost.github.io/daFFT/)
 
 ## Why it helps
 
@@ -59,9 +63,9 @@ daFFT puts the evidence and the controls side by side:
 - Applying an automatic-alignment suggestion keeps the current graph zoom.
 - Phase-to-time calculator available from the header, using the cursor's adjusted A−B phase delta.
 
-### Trace Book loudspeaker library
+### [Trace Book](https://trace-book.org/) loudspeaker library
 
-The built-in Trace Book library is bundled with the repository and runs entirely from local static files. No Trace Book login or scraping is performed by the app.
+The built-in [Trace Book](https://trace-book.org/) library is bundled with the repository and runs entirely from local static files. No [Trace Book](https://trace-book.org/) login or scraping is performed by the app.
 
 - 60 entries: 27 Subwoofer and 33 Full-Range measurements, all with local transfer-function CSV data.
 - Searchable library selectors directly above each channel's `Import CSV or WAV` button.
@@ -184,13 +188,13 @@ Adjusted gain adds `gainDb` to the original magnitude. The predicted sum combine
 
 ## Attribution and credits
 
-Measurement data and original files in the Trace Book library are supplied by [Trace Book](https://trace-book.org/) and its contributing engineers. Per-measurement source links and contributor names are preserved in `public/library/index.json` and shown in the application.
+Measurement data and original files in the [Trace Book](https://trace-book.org/) library are supplied by [Trace Book](https://trace-book.org/) and its contributing engineers. Per-measurement source links and contributor names are preserved in `public/library/index.json` and shown in the application.
 
 Contributors credited in the bundled library index:
 
 Adrien Dauvergne, Andy Chen, Caleb Cassler, Cameron Findlay, Daniel Brateris, David Rusting, Dustin Yager, Edoardo Priori, Ethan Hacker, Hsin-Kuei Chen, Hui-Yu Huang, Iain McDermid, John Schalk, Kajetan Konstanty, Laszlo Turi, Leny Alaphilippe, Michael Curtis, Nathan Lively, Pasc LAURENT, René Jean, Ruan Joubert, and Torben E.
 
-Smaart is a product of Rational Acoustics. MTW and analyser workflow references describe behaviour inspired by common measurement practice; daFFT is not affiliated with or endorsed by Rational Acoustics, Smaart, REW, or Trace Book.
+Smaart is a product of Rational Acoustics. MTW and analyser workflow references describe behaviour inspired by common measurement practice; daFFT is not affiliated with or endorsed by Rational Acoustics, Smaart, REW, or [Trace Book](https://trace-book.org/).
 
 ## Licence
 
@@ -202,6 +206,6 @@ built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro
 
 ## References
 
-Trace Book (n.d.) *Trace Book: loudspeaker measurement library*. Available at: https://trace-book.org/ (Accessed: 26 December 2026).
+[Trace Book](https://trace-book.org/) (n.d.) *[Trace Book](https://trace-book.org/): loudspeaker measurement library*. Available at: https://trace-book.org/ (Accessed: 26 December 2026).
 
 Rational Acoustics (n.d.) *Smaart*. Available at: https://www.rationalacoustics.com/ (Accessed: 26 December 2026).
