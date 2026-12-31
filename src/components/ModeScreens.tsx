@@ -1,3 +1,4 @@
+import { LicenceCredit } from '@/components/LicenceCredit'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, GraduationCap, Play, RotateCcw, Rocket, Timer, Trophy } from 'lucide-react'
 import { assetUrl, formatElapsed, overallRank } from '@/lib/library'
@@ -100,7 +101,9 @@ export function ModeSelect({ libraryCount, onPractice, onInvaders }: { libraryCo
           </div>
         </article>
       </div>
-      <footer className="mode-footer">built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro · Measurement library courtesy of Trace Book and its contributing engineers.</footer>
+      <footer className="mode-footer">built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro · Measurement library courtesy of Trace Book and its contributing engineers.
+        <LicenceCredit />
+      </footer>
     </main>
   )
 }

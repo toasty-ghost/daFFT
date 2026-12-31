@@ -1,3 +1,4 @@
+import { LicenceCredit } from '@/components/LicenceCredit'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp, FolderUp, Gamepad2, Moon, Radio, RotateCcw, RotateCw, Sun, Timer, X } from 'lucide-react'
 import { PhaseTimeCalculator } from '@/components/PhaseTimeCalculator'
@@ -777,6 +778,7 @@ export default function App() {
           {library && <details><summary>Credit {library.contributors.length} measurement contributors</summary><p>{library.contributors.join(' · ')}</p></details>}
         </div>
         <span>built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro</span>
+        <LicenceCredit />
       </footer>
 
       {pendingLibrary && (

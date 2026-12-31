@@ -1,5 +1,7 @@
 # daFFT
 
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Attribution and exceptions](docs/licensing.md)
+
 **dBs' Assisted Frequency Fiddling Tool** (`v0.8b`)
 
 daFFT is a browser-local workspace for learning and practising dual-channel loudspeaker alignment. It turns transfer-function CSV exports or impulse-response WAV files into magnitude, phase, and coherence graphs, then lets you adjust delay, gain, and polarity on either channel while watching the complex sum respond.
@@ -124,7 +126,14 @@ npm run preview
 
 The production build is written to `dist/` and contains all bundled library CSV and WAV files. It is a static site with no server runtime requirements.
 
-Asset URLs respect Vite's `base` setting, so `dist/` can be hosted at a domain root or in a subpath such as `https://toasty-ghost.github.io/daFFT/`. To publish on GitHub Pages, serve the contents of `dist/` with a static-hosting workflow of your choice.
+### Publishing on GitHub Pages
+
+The production build works under a project subdirectory. Before publishing, confirm permission to distribute the [bundled measurements](docs/licensing.md#third-party-material) on a public site. The build copies the original files into `dist/`, where visitors can download them.
+
+1. Push the reviewed changes to `main`.
+2. In [Settings → Pages](https://github.com/toasty-ghost/daFFT/settings/pages), choose **GitHub Actions** as the source.
+3. Under **Actions → Publish daFFT**, select **Run workflow** on `main`. Repeat this step for each new release.
+4. Once deployment succeeds, open [daFFT on GitHub Pages](https://toasty-ghost.github.io/daFFT/) and check both example channels, the library and the footer links.
 
 ## Project structure
 
@@ -183,7 +192,11 @@ Adrien Dauvergne, Andy Chen, Caleb Cassler, Cameron Findlay, Daniel Brateris, Da
 
 Smaart is a product of Rational Acoustics. MTW and analyser workflow references describe behaviour inspired by common measurement practice; daFFT is not affiliated with or endorsed by Rational Acoustics, Smaart, REW, or Trace Book.
 
-Third-party measurement files remain subject to the rights and reuse terms of their original owners and contributors. Check Trace Book's terms before redistributing bundled measurement data outside this repository. No separate licence file for the application source code has been declared yet.
+## Licence
+
+© Kyle Marriott (@wikylepedia). The original daFFT code, documentation and artwork are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([full terms](LICENSE)). You may share and adapt them, including commercially, with attribution and a record of changes.
+
+Third-party material, including measurements, fonts and dependencies, retains its own terms. See the [attribution guide](docs/licensing.md) for a reusable credit, exceptions and redistribution guidance.
 
 built by Kyle Marriott (@wikylepedia) in cahoots with Kimi K3.1 Pro
 

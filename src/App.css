@@ -3600,6 +3600,11 @@
   background: #c1ffd2;
 }
 
+.licence-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .mode-footer {
   width: min(1380px, 100%);
   margin: 24px auto 0;
